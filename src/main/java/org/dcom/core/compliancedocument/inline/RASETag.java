@@ -91,6 +91,22 @@ public class RASETag extends InlineItem {
 		public String getProperty() {
 			return property;
 		}
+
+		public void setProperty(String _property) {
+			property=_property;
+		}
+
+		public void setComparator(String _comparator) {
+			comparator=_comparator;
+		}
+
+		public void setValue(String _value) {
+			value=_value;
+		}
+
+		public void setUnit(String _unit) {
+			unit=_unit;
+		}
 		
 		public String getSanitisedProperty() {
 			return sanitise(property);
@@ -139,11 +155,11 @@ public class RASETag extends InlineItem {
 		}
 
 		public String generateText(boolean supressBlankRASEElements) {
-			String ret = "<span data-raseType=\""+getTypeString()+"\" data-raseProperty=\""+getProperty().replace("&","&amp;").replace("<","&lt;").replace("\"","&quot;")+"\"";
+			String ret = "<span data-raseType=\""+getTypeString()+"\" data-raseProperty=\""+getProperty().replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll("\"","&quot;")+"\"";
 			if (!value.equals("") && value != null) ret+=" data-raseTarget=\""+getValue()+"\"";
 			if (!unit.equals("") && unit != null) ret+=" data-raseUnit=\""+getUnit()+"\"";
 			if (!getId().equals("") && getId() != null) ret+=" id=\""+getId()+"\"";
-			if (!comparator.equals("") && comparator != null) ret+=" data-raseComparator=\""+getComparator()+"\"";
+			if (!comparator.equals("") && comparator != null) ret+=" data-raseComparator=\""+getComparator().replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll("\"","&quot;")+"\"";
 			if (!references.equals("") && references != null) ret+=" data-references=\""+getReferences()+"\"";
 			ret+=">"+body+"</span>";
 			return ret;

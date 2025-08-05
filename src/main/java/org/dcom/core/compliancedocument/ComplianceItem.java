@@ -95,6 +95,13 @@ public class ComplianceItem {
     return subItems;
   }
 
+  public List<ComplianceItem> getAllSubItems() {
+    List<ComplianceItem> subItemResult = new ArrayList<ComplianceItem>();
+    subItemResult.addAll(getSubItems());
+    for (ComplianceItem subItem: getSubItems()) subItemResult.addAll(subItem.getAllSubItems());
+    return subItemResult;
+  }
+
   public ComplianceItem getSubItem(int i) {
     return subItems.get(i);
   }

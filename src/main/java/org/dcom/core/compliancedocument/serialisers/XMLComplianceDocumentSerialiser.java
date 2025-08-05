@@ -74,6 +74,7 @@ public class XMLComplianceDocumentSerialiser {
             xmlDocument = dBuilder.newDocument();
 
             Element rootElement = xmlDocument.createElement("html");
+            rootElement.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
             xmlDocument.appendChild(rootElement);
             Element head = xmlDocument.createElement("head");
             rootElement.appendChild(head);
