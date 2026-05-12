@@ -179,7 +179,7 @@ public class XMLComplianceDocumentSerialiser {
             else if (r.getCell(z) instanceof DataCell) cell=xmlDocument.createElement("td");
             row.appendChild(cell);
             serialiseInlineMetadata(r.getCell(z),cell);
-            System.out.println(r.getCell(z).getBody().getBodyText(supressBlankRASEElements));
+            serialiseInlineMetadata(r.getCell(z).getBody(),cell);
             cell.setTextContent(removeUTFCharacters(r.getCell(z).getBody().getBodyText(supressBlankRASEElements)));
           }
 
