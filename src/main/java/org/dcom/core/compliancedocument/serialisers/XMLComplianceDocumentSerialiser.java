@@ -33,6 +33,7 @@ import org.slf4j.LoggerFactory;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.Collections;
+import java.util.regex.Pattern;
 
 import org.apache.commons.text.translate.AggregateTranslator;
 import org.apache.commons.text.translate.CharSequenceTranslator;
@@ -307,14 +308,14 @@ public class XMLComplianceDocumentSerialiser {
       return null;
     }
     
+    private static final Pattern DISALLOWED_CHARS = Pattern.compile("[^\\p{ASCII}\\p{IsLatin}]+");
+
     private static String removeUTFCharacters(String data){
-      if (data==null) return "";
-      data=data.replaceAll("\u201C","\"").replaceAll("\u201D","\"").replaceAll("\u2013","-").replaceAll("\u2019","'").replaceAll("\u2018","'");
-      data = Normalizer.normalize(data,Normalizer.Form.NFKD);
-      data=ESCAPE_XML10.translate(data);
-      String nonAscii = "[^\\p{ASCII}]+";
-      return data.replaceAll(nonAscii, "");
-        
+      if (data==null || data.isEmpty()) return "";
+      data = data.replace("\u201C", "\"").replace("\u201D", "\"").replace("\u2013", "-").replace("\u2014", "-").replace("\u2019", "'").replace("\u2018", "'");
+      data = Normalizer.normalize(data, Normalizer.Form.NFKC);
+      data = DISALLOWED_CHARS.matcher(data).replaceAll("");
+      return ESCAPE_XML10.translate(data);      
     }
 
     private static void serialiseMetadata(ComplianceItem i,Element head) {
